@@ -34,6 +34,11 @@ agent_args_override:
   grok:
     - --model
     - operator-selected
+  jcode:
+    - --provider
+    - antigravity
+    - --model
+    - gemini-2.5-flash
 `
 	if err := os.WriteFile(path, []byte(data), 0o644); err != nil {
 		t.Fatal(err)
@@ -50,6 +55,7 @@ agent_args_override:
 		"rovodev":  {"--profile", "work"},
 		"opencode": {"--model", "gpt-5"},
 		"grok":     {"--model", "operator-selected"},
+		"jcode":    {"--provider", "antigravity", "--model", "gemini-2.5-flash"},
 	}
 	for agent, want := range cases {
 		got := cfg.AgentArgsOverride[agent]
@@ -155,6 +161,18 @@ func TestLoadGlobal_AgentArgsOverride_ReservedArgsRejected(t *testing.T) {
 		{"pi", "--session-id=session-id"},
 		{"pi", "--fork"},
 		{"pi", "--fork=session-id"},
+		{"jcode", "run"},
+		{"jcode", "--quiet"},
+		{"jcode", "--no-update"},
+		{"jcode", "--no-selfdev"},
+		{"jcode", "-C"},
+		{"jcode", "--cwd"},
+		{"jcode", "--cwd=/tmp"},
+		{"jcode", "--resume"},
+		{"jcode", "--resume=sess-1"},
+		{"jcode", "--json"},
+		{"jcode", "--ndjson"},
+		{"jcode", "--"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.agent+"_"+tt.arg, func(t *testing.T) {

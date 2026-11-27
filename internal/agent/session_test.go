@@ -21,6 +21,7 @@ func TestSupportsSessionResume_PerAdapter(t *testing.T) {
 		{"codex", &codexAgent{bin: "codex"}, true},
 		{"grok", &grokAgent{bin: "grok"}, true},
 		{"antigravity", &antigravityAgent{bin: "antigravity"}, true},
+		{"jcode", &jcodeAgent{bin: "jcode"}, true},
 		{"rovodev", &rovodevAgent{bin: "acli"}, false},
 		{"opencode", &opencodeAgent{bin: "opencode"}, false},
 		{"pi", &piAgent{bin: "pi"}, true},

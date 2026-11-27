@@ -302,6 +302,7 @@ func doctorAgentChecks() []doctorAgentCheck {
 		{"pi", []string{"pi"}},
 		{"copilot", []string{"copilot"}},
 		{"antigravity", []string{"agy"}},
+		{"jcode", []string{"jcode"}},
 		{"acpx", []string{"acpx"}},
 	}
 	for _, alias := range types.ACPAliases() {

@@ -300,6 +300,12 @@ var harnesses = map[types.AgentName]harness{
 	// refused here rather than emitted and silently ignored.
 	types.AgentRovoDev:     {model: unsupported(), effort: unsupported()},
 	types.AgentAntigravity: {model: unsupported(), effort: unsupported()},
+	types.AgentJcode: {
+		// jcode exposes -m/--model on its CLI (`jcode --help`), while reasoning
+		// effort is interactive-only (/effort) and rejected on `jcode run`.
+		model:  knob{mechanism: MechanismArgs, args: flagArgs("--model"), pinned: flagPinned("--model", "-m")},
+		effort: unsupported(),
+	},
 }
 
 // acpHarness covers every ACP-driven name: the first-class aliases (cursor, devin) and

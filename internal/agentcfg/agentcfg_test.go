@@ -148,6 +148,27 @@ func TestNativeArgsDefersToRawOverride(t *testing.T) {
 			want:    nil,
 		},
 		{
+			name:    "jcode model maps to --model",
+			agent:   types.AgentJcode,
+			profile: Profile{Model: "claude-opus-4-6"},
+			raw:     []string{"--provider", "claude"},
+			want:    []string{"--model", "claude-opus-4-6"},
+		},
+		{
+			name:    "jcode model pinned by short -m flag",
+			agent:   types.AgentJcode,
+			profile: Profile{Model: "claude-opus-4-6"},
+			raw:     []string{"-m", "gemini-2.5-flash"},
+			want:    nil,
+		},
+		{
+			name:    "jcode model pinned by --model=",
+			agent:   types.AgentJcode,
+			profile: Profile{Model: "claude-opus-4-6"},
+			raw:     []string{"--model=gemini-2.5-flash"},
+			want:    nil,
+		},
+		{
 			name:    "unrelated raw args never suppress a knob",
 			agent:   types.AgentClaude,
 			profile: Profile{Model: "sonnet", Effort: EffortHigh},
@@ -225,6 +246,7 @@ func TestValidateRefusesUnmappableKnobs(t *testing.T) {
 		{types.AgentRovoDev, Profile{Effort: EffortHigh}, "cannot express effort"},
 		{types.AgentAntigravity, Profile{Model: "x"}, "cannot express model"},
 		{types.AgentAntigravity, Profile{Effort: EffortHigh}, "cannot express effort"},
+		{types.AgentJcode, Profile{Effort: EffortHigh}, "cannot express effort"},
 		{types.AgentOpenCode, Profile{Model: "gpt-5"}, "provider/model"},
 		{"nope", Profile{Model: "x"}, "unknown agent"},
 	}
@@ -260,6 +282,8 @@ func TestValidateAcceptsExpressibleProfiles(t *testing.T) {
 		{types.AgentDevin, Profile{Model: "gpt-6-luna-medium"}},
 		{types.AgentRovoDev, Profile{}},
 		{types.AgentAntigravity, Profile{}},
+		{types.AgentJcode, Profile{Model: "claude-opus-4-6"}},
+		{types.AgentJcode, Profile{}},
 		{"nope", Profile{}},
 	}
 	for _, tt := range tests {

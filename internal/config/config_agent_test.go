@@ -37,12 +37,30 @@ func TestAgentPath_DefaultBinaries(t *testing.T) {
 		{types.AgentOpenCode, "opencode"},
 		{types.AgentPi, "pi"},
 		{types.AgentCopilot, "copilot"},
+		{types.AgentAntigravity, "agy"},
+		{types.AgentJcode, "jcode"},
 	}
 	for _, tt := range tests {
 		cfg := &Config{Agent: tt.agent}
 		if got := cfg.AgentPath(); got != tt.want {
 			t.Errorf("AgentPath() for %q = %q, want %q", tt.agent, got, tt.want)
 		}
+	}
+}
+
+func TestResolveAgentExplicitJcode(t *testing.T) {
+	cfg := &Config{Agent: types.AgentJcode}
+	err := cfg.ResolveAgent(context.Background(), func(bin string) (string, error) {
+		if bin != "jcode" {
+			t.Fatalf("lookPath(%q), want jcode", bin)
+		}
+		return "/usr/local/bin/jcode", nil
+	})
+	if err != nil {
+		t.Fatalf("ResolveAgent() error = %v", err)
+	}
+	if cfg.Agent != types.AgentJcode {
+		t.Fatalf("agent = %q, want jcode", cfg.Agent)
 	}
 }
 
@@ -396,7 +414,7 @@ func TestResolveAgent_AutoSkipsRovoDevWithoutSubcommand(t *testing.T) {
 
 	err := cfg.ResolveAgent(context.Background(), func(bin string) (string, error) {
 		switch bin {
-		case "claude", "codex", "grok", "opencode", "pi", "copilot", "agy", "cursor-agent", "devin", "acpx":
+		case "claude", "codex", "grok", "opencode", "pi", "copilot", "agy", "jcode", "cursor-agent", "devin", "acpx":
 			return "", &exec.Error{Name: bin, Err: exec.ErrNotFound}
 		case "acli":
 			return "/usr/bin/acli", nil

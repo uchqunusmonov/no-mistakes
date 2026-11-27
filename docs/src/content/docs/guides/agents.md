@@ -44,6 +44,7 @@ That directory is always outside the worktree and is reaped by no-mistakes on a 
 | Codex | `codex` | Subprocess per invocation, JSONL events |
 | Grok Build | `grok` | Subprocess per invocation, Messages-compatible JSONL streaming |
 | Antigravity | `agy` | Subprocess per invocation, NDJSON `stream-json` events |
+| Jcode | `jcode` | Subprocess per invocation, headless `run --ndjson` streaming |
 | Rovo Dev | `acli` | Persistent HTTP server, SSE streaming |
 | OpenCode | `opencode` | Persistent HTTP server, SSE streaming |
 | Pi | `pi` | Subprocess per invocation, JSONL events |
@@ -341,6 +342,15 @@ Any `agent_args_override.copilot` flags are inserted before no-mistakes' managed
 Reads JSONL events from stdout, streaming incremental `assistant.message_delta` text to the TUI and capturing the final `assistant.message` content.
 The Copilot CLI has no output-schema flag, so when structured output is requested no-mistakes injects the JSON schema into the prompt and validates the final text response with the common text fallback described above.
 
+## Jcode
+
+Spawns a `jcode` subprocess for each invocation in headless NDJSON streaming mode (`jcode --quiet --no-update --no-selfdev --cwd <worktree> ... run --ndjson -- <prompt>`).
+With `session_reuse: true`, review-fixer turns resume the run's Jcode session via `--resume <session_id>`.
+Prefer [`agent_config.jcode`](/no-mistakes/reference/global-config/#agent_config) for model selection (`--model`); provider selection (for example `--provider antigravity`) or other Jcode CLI flags can be passed through `agent_args_override.jcode`. Jcode does not expose a reasoning-effort flag on `jcode run`, so `agent_config.jcode.effort` is refused on load.
+Reads NDJSON events from stdout, streaming incremental `text_delta` output and tool lifecycle activity (`tool_start`, `tool_done`) to the TUI while capturing `session_id` and token usage from `tokens` and `done` events.
+Jcode has no native `--json-schema` flag, so when structured output is requested no-mistakes appends the JSON schema to the prompt and validates the final text response with the common text fallback described above.
+Because Jcode loads project instruction files (`AGENTS.md`, `.jcode/system-prompt.md`, `.jcode/prompt-overlay.md`) with no verified CLI off-switch, it fails closed when trusted [`disable_project_settings`](/no-mistakes/reference/repo-config/#disable_project_settings) is enabled.
+
 ## ACP aliases
 
 ACP aliases are first-class agent names that resolve to ACP targets.
@@ -386,6 +396,7 @@ $ no-mistakes doctor
   – pi (not found)
   – copilot (not found)
   – antigravity (not found)
+  – jcode (not found)
   – acpx (not found)
   – cursor (not found (cursor-agent, acpx))
   – devin (not found (devin, acpx))

@@ -59,6 +59,7 @@ done`, `{"type":"result","subtype":"success","is_error":false,"result":"done"}`}
 		{"pi", func(bin string) Agent { return &piAgent{bin: bin} }, "cat > captured", `{"type":"agent_end","messages":[{"role":"assistant","content":[{"type":"text","text":"done"}]}]}`},
 		{"copilot", func(bin string) Agent { return &copilotAgent{bin: bin} }, "cat > captured", `{"type":"assistant.message","data":{"content":"done"}}`},
 		{"antigravity", func(bin string) Agent { return &antigravityAgent{bin: bin} }, `printf '%s\n' "$@" > captured`, `{"event":"result","result":{"status":"SUCCESS","response":"done"}}`},
+		{"jcode", func(bin string) Agent { return &jcodeAgent{bin: bin} }, `printf '%s\n' "$@" > captured`, `{"type":"done","text":"done"}`},
 		{"acp", func(bin string) Agent { return &acpxAgent{bin: bin, target: "gemini"} }, "cat > captured", `{"method":"session/update","params":{"update":{"sessionUpdate":"agent_message_chunk","text":"done"}}}`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

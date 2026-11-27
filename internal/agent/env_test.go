@@ -144,6 +144,7 @@ func TestEverySupportedAdapterCarriesTheRunOverlayAndGateMarker(t *testing.T) {
 		types.AgentCursor,
 		types.AgentDevin,
 		types.AgentAntigravity,
+		types.AgentJcode,
 		types.AgentName("acp:some-target"),
 	} {
 		t.Run(string(name), func(t *testing.T) {

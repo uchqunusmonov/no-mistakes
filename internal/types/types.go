@@ -333,6 +333,7 @@ const (
 	AgentCursor      AgentName = "cursor"
 	AgentDevin       AgentName = "devin"
 	AgentAntigravity AgentName = "antigravity"
+	AgentJcode       AgentName = "jcode"
 )
 
 // ACPAlias describes a first-class agent name that resolves to an ACP target.

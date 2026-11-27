@@ -32,6 +32,8 @@ func nativeExtraArgs(t *testing.T, a Agent) []string {
 		return v.extraArgs
 	case *antigravityAgent:
 		return v.extraArgs
+	case *jcodeAgent:
+		return v.extraArgs
 	default:
 		t.Fatalf("agent %T has no extraArgs surface", a)
 		return nil
@@ -151,6 +153,7 @@ func TestNewWithOptions_RefusesUnmappableKnob(t *testing.T) {
 		{types.AgentCursor, agentcfg.Profile{Effort: agentcfg.EffortHigh}},
 		{types.AgentDevin, agentcfg.Profile{Effort: agentcfg.EffortHigh}},
 		{types.AgentDevin, agentcfg.Profile{Model: "gpt-6-luna-medium", Effort: agentcfg.EffortLow}},
+		{types.AgentJcode, agentcfg.Profile{Effort: agentcfg.EffortHigh}},
 		{types.AgentOpenCode, agentcfg.Profile{Model: "gpt-5"}},
 	}
 	for _, tt := range tests {

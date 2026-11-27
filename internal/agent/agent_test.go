@@ -27,6 +27,8 @@ func TestNew_KnownAgents(t *testing.T) {
 		{name: "opencode", agent: types.AgentOpenCode, bin: "opencode", wantName: "opencode"},
 		{name: "pi", agent: types.AgentPi, bin: "pi", wantName: "pi"},
 		{name: "copilot", agent: types.AgentCopilot, bin: "copilot", wantName: "copilot"},
+		{name: "antigravity", agent: types.AgentAntigravity, bin: "agy", wantName: "antigravity"},
+		{name: "jcode", agent: types.AgentJcode, bin: "jcode", wantName: "jcode"},
 		{name: "cursor alias", agent: types.AgentCursor, bin: "acpx", wantName: "acp:cursor"},
 		{name: "devin alias", agent: types.AgentDevin, bin: "acpx", wantName: "acp:devin"},
 	}
